@@ -1,86 +1,55 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
 import { useTypewriter } from "@/hooks/useTypewriter";
 
 interface MessageWindowProps {
   text: string;
-  speaker?: string;
-  location?: string;
+  speakerName?: string;
   onComplete?: () => void;
 }
 
-export function MessageWindow({ text, speaker, location, onComplete }: MessageWindowProps) {
-  const { displayedText, isDone, skip } = useTypewriter(text, { speed: 35 });
-  const [showCursor, setShowCursor] = useState(true);
+export function MessageWindow({ text, speakerName, onComplete }: MessageWindowProps) {
+  const { displayedText, isDone, skip } = useTypewriter(text, { speed: 30 });
+  const [showIndicator, setShowIndicator] = useState(true);
 
-  // タイプ完了時にコールバック
   useEffect(() => {
-    if (isDone && onComplete) {
-      onComplete();
-    }
+    if (isDone && onComplete) onComplete();
   }, [isDone, onComplete]);
 
-  // カーソル点滅
+  // Blink indicator
   useEffect(() => {
-    const interval = setInterval(() => setShowCursor((v) => !v), 500);
+    if (!isDone) {
+      setShowIndicator(false);
+      return;
+    }
+    const interval = setInterval(() => setShowIndicator((prev) => !prev), 500);
     return () => clearInterval(interval);
-  }, []);
+  }, [isDone]);
 
   return (
-    <div className="flex flex-col gap-2">
-      {/* 現在地ラベル */}
-      <AnimatePresence>
-        {location && (
-          <motion.div
-            key={location}
-            initial={{ opacity: 0, x: -10 }}
-            animate={{ opacity: 1, x: 0 }}
-            className="text-sm font-mono text-yellow-400 tracking-widest uppercase border-l-2 border-yellow-400 pl-3"
-          >
-            📍 {location}
-          </motion.div>
-        )}
-      </AnimatePresence>
-
-      {/* メッセージボックス */}
-      <div
-        className="relative border-2 border-white/70 bg-black/90 p-6 rounded-sm cursor-pointer select-none min-h-[180px]"
-        onClick={skip}
-        title="クリックでスキップ"
+    <div className="w-full max-w-2xl mx-auto space-y-0">
+      {speakerName && (
+        <div className="inline-block border-x-2 border-t-2 border-white/60 bg-black text-white px-5 py-2 text-xl tracking-tighter">
+          {speakerName}
+        </div>
+      )}
+      <div 
+        className="border-2 border-white/60 min-h-[160px] relative w-full cursor-pointer select-none bg-black p-8"
+        onClick={() => !isDone && skip()}
       >
-        {/* 話者名 */}
-        {speaker && (
-          <div className="absolute -top-4 left-4 bg-black px-3 py-0.5 text-white font-bold text-base tracking-wide border border-white/60">
-            {speaker}
+        <div className="text-white text-2xl sm:text-3xl leading-relaxed whitespace-pre-wrap tracking-wide font-dot">
+          {displayedText}
+        </div>
+        
+        {isDone && (
+          <div 
+            className={`absolute bottom-3 right-5 text-xl ${showIndicator ? 'opacity-100' : 'opacity-0'}`}
+          >
+            ...
           </div>
         )}
-
-        {/* テキスト本文 */}
-        <p className="text-white text-xl leading-relaxed font-mono whitespace-pre-wrap">
-          {displayedText}
-          {!isDone && (
-            <span className={`inline-block w-0.5 h-5 bg-white ml-0.5 align-middle ${showCursor ? "opacity-100" : "opacity-0"}`} />
-          )}
-        </p>
-
-        {/* 完了インジケーター */}
-        {isDone && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: [0, 1, 0] }}
-            transition={{ repeat: Infinity, duration: 1.2 }}
-            className="absolute bottom-3 right-5 text-white/80 text-sm"
-          >
-            ▼
-          </motion.div>
-        )}
       </div>
-
-      {!isDone && (
-        <p className="text-white/40 text-xs text-right font-mono">クリックでスキップ</p>
-      )}
     </div>
   );
 }
