@@ -72,15 +72,15 @@ export default function PlayScreen() {
     <div className="flex flex-col min-h-screen max-w-5xl mx-auto w-full p-6 bg-black font-dot text-white relative">
       
       {/* 画面最上部：ステータスバー */}
-      <div className="flex justify-between items-start mb-8 border-b border-zinc-800 pb-4">
-        <div className="text-2xl tracking-widest opacity-80">
+      <div className="flex justify-between items-center mb-8 border-b border-zinc-800 pb-2">
+        <div className="text-xs md:text-xl tracking-widest opacity-80 whitespace-nowrap overflow-hidden text-ellipsis flex-1 pr-4">
           {selectedScenario.title}
         </div>
-        <div className="flex flex-col gap-3">
+        <div className="flex gap-2 flex-shrink-0">
           {selectedScenario.stats.map(stat => (
-            <div key={stat.label} className="flex items-center gap-4 justify-end">
-              <span className="text-sm opacity-90 w-32 text-right">{stat.label}</span>
-              <div className="w-32 h-4 bg-zinc-900 border border-zinc-700 relative">
+            <div key={stat.label} className="flex items-center gap-1 md:gap-2">
+              <span className="text-[10px] md:text-sm opacity-90">{stat.label}</span>
+              <div className="w-10 md:w-24 h-2 md:h-3 bg-zinc-900 border border-zinc-700 relative">
                 <div 
                   className="h-full transition-all duration-500" 
                   style={{ width: `${stat.value}%`, backgroundColor: stat.color === 'orange' ? '#f97316' : stat.color === 'red' ? '#ef4444' : '#ffffff' }}

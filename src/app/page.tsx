@@ -6,8 +6,9 @@ import { useRouter } from "next/navigation";
 import { scenarioPasswordLabyrinth } from "@/data/scenarios/scenario1_password_labyrinth";
 import { scenarioJikkaDungeon } from "@/data/scenarios/scenario2_jikka_dungeon";
 import { scenarioLegendOfHanko } from "@/data/scenarios/scenario3_legend_of_hanko";
+import { scenarioInheritance } from "@/data/scenarios/scenario4_inheritance";
 
-const scenarios = [scenarioPasswordLabyrinth, scenarioJikkaDungeon, scenarioLegendOfHanko];
+const scenarios = [scenarioPasswordLabyrinth, scenarioJikkaDungeon, scenarioLegendOfHanko, scenarioInheritance];
 
 export default function Home() {
   const startScenario = useGameStore((state) => state.startScenario);
@@ -25,43 +26,53 @@ export default function Home() {
 
   return (
     <div className="flex flex-col items-center justify-center min-h-screen text-white p-4 max-w-5xl mx-auto w-full font-dot bg-black">
-      <div className="text-center mb-10 w-full">
-        <h1 className="text-4xl md:text-5xl mb-2 tracking-widest text-white leading-tight">
-          ー キャラクターを選ぶ ー
-        </h1>
-        <p className="text-xl text-gray-400">誰の就活を追体験しますか？</p>
-      </div>
-
-      {/* キャラクター選択グリッド */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4 w-full mb-12">
-        {scenarios.map((sc, i) => (
-          <div 
-            key={sc.id}
-            className={`pixel-border cursor-pointer transition-all flex items-start gap-4 p-4 ${selectedIdx === i ? 'bg-zinc-900 border-orange-500' : 'hover:bg-zinc-800'}`}
-            onClick={() => setSelectedIdx(i)}
-          >
-            <div className="w-24 h-24 flex-shrink-0 bg-black border-2 border-white overflow-hidden">
-              <img src={sc.portraitPath} alt={sc.title} className="w-full h-full object-cover" />
-            </div>
-            <div className="flex-grow">
-              <div className="flex justify-between items-start">
-                <div>
-                  <h2 className="text-2xl font-bold">{sc.speakerName}</h2>
-                  <p className="text-xs text-gray-400 leading-tight mb-1">{sc.school}</p>
-                </div>
-                <div className="text-[10px] text-gray-500">{sc.subtitle}</div>
-              </div>
-              <p className="text-xs text-white leading-tight line-clamp-2 mt-2">
-                「{sc.theme}」
-              </p>
-            </div>
+      {/* キャラクター選択グリッド（未選択時のみ表示） */}
+      {!selectedSc && (
+        <>
+          <div className="text-center mb-10 w-full">
+            <h1 className="text-4xl md:text-5xl mb-2 tracking-widest text-white leading-tight">
+              ー キャラクターを選ぶ ー
+            </h1>
+            <p className="text-xl text-gray-400">誰の就活を追体験しますか？</p>
           </div>
-        ))}
-      </div>
 
-      {/* 詳細プロファイル */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 w-full mb-12">
+            {scenarios.map((sc, i) => (
+              <div 
+                key={sc.id}
+                className="pixel-border cursor-pointer transition-all flex items-start gap-4 p-4 hover:bg-zinc-800"
+                onClick={() => setSelectedIdx(i)}
+              >
+                <div className="w-24 h-24 flex-shrink-0 bg-black border-2 border-white overflow-hidden">
+                  <img src={sc.portraitPath} alt={sc.title} className="w-full h-full object-cover" />
+                </div>
+                <div className="flex-grow">
+                  <div className="flex justify-between items-start">
+                    <div>
+                      <h2 className="text-2xl font-bold">{sc.speakerName}</h2>
+                      <p className="text-xs text-gray-400 leading-tight mb-1">{sc.school}</p>
+                    </div>
+                    <div className="text-[10px] text-gray-500">{sc.subtitle}</div>
+                  </div>
+                  <p className="text-xs text-white leading-tight line-clamp-2 mt-2">
+                    「{sc.theme}」
+                  </p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </>
+      )}
+
+      {/* 詳細プロファイル（選択時のみ表示） */}
       {selectedSc && (
-        <div className="w-full border-t border-zinc-800 pt-8 animate-in fade-in slide-in-from-bottom-4 duration-500">
+        <div className="w-full animate-in fade-in slide-in-from-bottom-4 duration-500">
+          <button 
+            className="mb-4 text-gray-400 hover:text-white flex items-center gap-2"
+            onClick={() => setSelectedIdx(null)}
+          >
+            <span>←</span> キャラクター選択に戻る
+          </button>
           <div className="pixel-border-orange p-6 border-orange-900 border-2 bg-black relative">
             <div className="flex justify-between items-start mb-6">
               <div>
