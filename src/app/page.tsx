@@ -34,7 +34,7 @@ export default function Home() {
             <h1 className="text-4xl md:text-5xl mb-2 tracking-widest text-white leading-tight">
               ー キャラクターを選ぶ ー
             </h1>
-            <p className="text-xl text-gray-400">誰の就活を追体験しますか？</p>
+            <p className="text-xl text-gray-400">誰の終活を追体験しますか？</p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 w-full mb-12">
