@@ -63,6 +63,17 @@ body {
   color: black;
 }
 
+.pixel-button-green {
+  border: 2px solid #06C755;
+  background-color: black;
+  color: #06C755;
+}
+
+.pixel-button-green:hover {
+  background-color: #06C755;
+  color: black;
+}
+
 /* Status Bars */
 .status-bar-container {
   width: 150px;

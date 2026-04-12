@@ -49,6 +49,27 @@ export default function PlayScreen() {
     }
   }, [isTextDone, isLastPage, currentText]);
 
+  const handleShareLine = useCallback(() => {
+    if (!selectedScenario || !currentNode) return;
+
+    const gameUrl = "https://ending-simu-game.vercel.app";
+    const lastThreeLines = currentNode.text.slice(-3).join("\n");
+    const summary = lastThreeLines.length > 100 ? lastThreeLines.substring(0, 100) + "..." : lastThreeLines;
+
+    const shareText = `【終活シミュレーションゲーム】
+「${selectedScenario.title}」をプレイしました。
+
+私の結果：
+${summary}
+
+あなたなら、どうしますか？
+#終活 #シミュレーションゲーム
+${gameUrl}`;
+
+    const lineUrl = `https://social-plugins.line.me/lineit/share?url=${encodeURIComponent(gameUrl)}&text=${encodeURIComponent(shareText)}`;
+    window.open(lineUrl, "_blank");
+  }, [selectedScenario, currentNode]);
+
   if (!selectedScenario || !currentNode) return null;
 
   // Character ID to Portrait Mapping
@@ -134,17 +155,30 @@ export default function PlayScreen() {
           )}
 
           {isEnd && (
-            <div className="flex flex-col items-center gap-10 mt-12 animate-in zoom-in duration-1000">
-              <p className="text-white text-5xl tracking-[1em] opacity-80">終わり</p>
-              <button 
-                className="pixel-button-orange p-6 px-16 text-2xl"
-                onClick={() => {
-                  setHistory([]);
-                  router.push("/");
-                }}
-              >
-                タイトルへもどる
-              </button>
+            <div className="flex flex-col items-center gap-6 mt-12 animate-in zoom-in duration-1000">
+              <p className="text-white text-5xl tracking-[1em] opacity-80 mb-4">終わり</p>
+              
+              <div className="flex flex-col md:flex-row gap-4 w-full justify-center">
+                <button 
+                  className="pixel-button-green p-4 px-8 text-xl flex items-center justify-center gap-2"
+                  onClick={handleShareLine}
+                >
+                  <svg className="w-6 h-6 fill-current" viewBox="0 0 24 24">
+                    <path d="M22.25 10.35C22.25 6.292 17.656 3 12 3S1.75 6.292 1.75 10.35c0 3.633 2.973 6.678 7.234 7.203.281.063.664.187.758.422.094.234.062.609.031.844 0 0-.113.687-.137.832-.043.235-.195.914.839.499s5.59-3.292 7.625-5.637c1.352-1.422 2.15-2.906 2.15-4.166zM7.29 12.984H5.352a.375.375 0 0 1-.375-.375V8.109a.375.375 0 0 1 .375-.375h.375a.375.375 0 0 1 .375.375v4.125h1.188a.375.375 0 0 1 .375.375v.375a.375.375 0 0 1-.375.375zm2.813 0h-.375a.375.375 0 0 1-.375-.375V8.109a.375.375 0 0 1 .375-.375h.375a.375.375 0 0 1 .375.375v4.5a.375.375 0 0 1-.375.375zm5.352 0h-2.144a.375.375 0 0 1-.375-.375V8.109a.375.375 0 0 1 .375-.375h.375a.375.375 0 0 1 .375.375v3.313h1.394a.375.375 0 0 1 .375.375v.375a.375.375 0 0 1-.375.375zm3.75 0h-2.144a.375.375 0 0 1-.375-.375V10.7a.375.375 0 0 1 .375-.375h1.394a.375.375 0 0 1 .375-.375V9.225a.375.375 0 0 1-.375-.375h-1.394V8.109a.375.375 0 0 1 .375-.375h2.144a.375.375 0 0 1 .375.375v.375a.375.375 0 0 1-.375.375h-1.769v.764h1.769a.375.375 0 0 1 .375.375v.375a.375.375 0 0 1-.375.375h-1.769v.764h1.769a.375.375 0 0 1 .375.375v.375a.375.375 0 0 1-.375.375z" />
+                  </svg>
+                  LINEで結果をシェア
+                </button>
+
+                <button 
+                  className="pixel-button p-4 px-8 text-xl"
+                  onClick={() => {
+                    setHistory([]);
+                    router.push("/");
+                  }}
+                >
+                  タイトルへもどる
+                </button>
+              </div>
             </div>
           )}
         </div>
