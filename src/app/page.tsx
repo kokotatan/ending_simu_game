@@ -8,8 +8,10 @@ import { scenarioJikkaDungeon } from "@/data/scenarios/scenario2_jikka_dungeon";
 import { scenarioLegendOfHanko } from "@/data/scenarios/scenario3_legend_of_hanko";
 import { scenarioInheritance } from "@/data/scenarios/scenario4_inheritance";
 import { scenarioTaxOptimization } from "@/data/scenarios/scenario5_tax_optimization";
+import { scenarioMountain } from "@/data/scenarios/scenario6_mountain";
+import { scenarioGuardianship } from "@/data/scenarios/scenario7_guardianship";
 
-const scenarios = [scenarioPasswordLabyrinth, scenarioJikkaDungeon, scenarioLegendOfHanko, scenarioInheritance, scenarioTaxOptimization];
+const scenarios = [scenarioPasswordLabyrinth, scenarioJikkaDungeon, scenarioLegendOfHanko, scenarioInheritance, scenarioTaxOptimization, scenarioMountain, scenarioGuardianship];
 
 export default function Home() {
   const startScenario = useGameStore((state) => state.startScenario);
