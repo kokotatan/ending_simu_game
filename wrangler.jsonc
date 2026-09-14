@@ -1,0 +1,9 @@
+{
+  // next build (output: "export") の out/ を Workers Static Assets で配信する
+  "name": "ending-simu-game",
+  "compatibility_date": "2026-09-01",
+  "assets": {
+    "directory": "./out",
+    "not_found_handling": "404-page"
+  }
+}
